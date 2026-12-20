@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LanguageToggle } from "./LanguageToggle";
 
 const links = [
   { href: "/", label: "Home" },
