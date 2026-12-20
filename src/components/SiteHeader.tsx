@@ -28,6 +28,7 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
+          <LanguageToggle />
           <a href="https://dmtcl.gov.bd/" target="_blank" rel="noopener noreferrer" className="rounded-full bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800">
             DMTCL Official ↗
           </a>
