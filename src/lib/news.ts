@@ -1,4 +1,5 @@
 import Parser from "rss-parser";
+import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir } from "fs/promises";
 import path from "path";
 import type { NewsItem } from "./types";
@@ -115,7 +116,7 @@ async function fetchNewsApiFallback(fetchedAt: string): Promise<NewsItem[]> {
       const canonicalUrl = canonicalizeUrl(a.url);
       const snippet = stripHtml(a.description ?? "").slice(0, 220);
       return [{
-        id: Buffer.from(canonicalUrl).toString("base64url").slice(0, 24),
+        id: createHash("sha256").update(canonicalUrl).digest("hex").slice(0, 16),
         title: a.title,
         url: a.url,
         canonicalUrl,
@@ -141,7 +142,7 @@ function toNewsItem(item: Parser.Item, language: "en" | "bn", query: string, fet
   const snippet = stripHtml(item.contentSnippet || item.content || item.summary || "").slice(0, 220);
   const canonicalUrl = canonicalizeUrl(url);
   return {
-    id: Buffer.from(canonicalUrl).toString("base64url").slice(0, 24),
+    id: createHash("sha256").update(canonicalUrl).digest("hex").slice(0, 16),
     title: cleanTitle,
     url,
     canonicalUrl,

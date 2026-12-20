@@ -91,7 +91,7 @@ export function absoluteUrl(path = "/"): string {
 }
 
 export function buildMetadata({
-  title,
+  title: rawTitle,
   description,
   path,
   keywords = [],
@@ -105,16 +105,17 @@ export function buildMetadata({
   noIndex = false,
 }: BuildMetadataArgs): Metadata {
   const url = absoluteUrl(path);
+  const title = `${pageTitle(rawTitle)} | ${SITE_NAME}`;
   const ogImage =
     image ??
     absoluteUrl(
-      `/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(section ?? SITE_NAME)}`,
+      `/og?title=${encodeURIComponent(rawTitle)}&subtitle=${encodeURIComponent(section ?? SITE_NAME)}`,
     );
   const ogLocale = locale === "bn" ? SITE_LOCALE_BN : SITE_LOCALE_EN;
   const altLocale = locale === "bn" ? SITE_LOCALE_EN : SITE_LOCALE_BN;
 
   return {
-    title,
+    title: { absolute: title },
     description,
     keywords: Array.from(new Set([...ALL_BASE_KEYWORDS, ...keywords])),
     alternates: {
@@ -176,7 +177,12 @@ export function buildMetadata({
 }
 
 export function pageTitle(title: string): string {
-  return title.length > 60 ? `${title.slice(0, 57).trimEnd()}...` : title;
+  const trimmed = title.replace(/\s+/g, " ").trim();
+  const maxBaseLength = Math.max(20, 60 - SITE_NAME.length - 3);
+  if (trimmed.length <= maxBaseLength) return trimmed;
+  const cut = trimmed.slice(0, maxBaseLength - 3).trimEnd();
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 12 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:&-]+$/, "")}...`;
 }
 
 export function metaDescription(text: string): string {
