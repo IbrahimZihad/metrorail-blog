@@ -41,6 +41,9 @@ NEWS_API_ENDPOINT=https://newsapi.org/v2/everything
 
 # Optional cache location (defaults to ./.cache locally and /tmp/metrorail-cache on Vercel)
 NEWS_CACHE_DIR=
+
+# Testing only: skip network fetches and serve the cached feed as stale
+NEWS_FORCE_OFFLINE=0
 ```
 
 If neither refresh secret is configured, the refresh endpoint is open only in development and returns `401` in production.

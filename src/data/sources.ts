@@ -1,6 +1,6 @@
 import type { SourceRef } from "@/lib/types";
 
-export const FETCHED_AT = "2026-05-07";
+export const FETCHED_AT = "2026-12-21";
 
 export const SOURCES = {
   dmtclAtAGlance: {

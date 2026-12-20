@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# news cache
+/.cache/
+
 # production
 /build
 

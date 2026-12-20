@@ -186,6 +186,10 @@ async function writeCache(data: CacheShape): Promise<void> {
 export async function fetchLiveNews(options?: { force?: boolean; limit?: number }): Promise<{ items: NewsItem[]; fetchedAt: string; stale: boolean; error?: string }> {
   const limit = options?.limit ?? 40;
   const cache = await readCache();
+  if (process.env.NEWS_FORCE_OFFLINE === "1") {
+    if (cache) return { items: cache.items.slice(0, limit), fetchedAt: cache.fetchedAt, stale: true, error: "Offline mode: serving cached headline data." };
+    return { items: [], fetchedAt: new Date().toISOString(), stale: true, error: "Offline mode: no cached headline data." };
+  }
   const fresh = cache && Date.now() - new Date(cache.fetchedAt).getTime() < TTL_MS;
   if (cache && fresh && !options?.force) {
     return { items: cache.items.slice(0, limit), fetchedAt: cache.fetchedAt, stale: false };

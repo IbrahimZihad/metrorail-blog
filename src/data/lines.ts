@@ -35,14 +35,14 @@ export const MRT_LINES: MrtLine[] = [
     ],
     color: "#0a7a4a",
     sources: [SOURCES.wikipediaLine6, SOURCES.wikipediaDhakaMetro, SOURCES.dmtclAtAGlance],
-    updatedAt: "2026-05-07",
+    updatedAt: "2026-12-21",
   },
   {
     id: "mrt-line-1",
     name: "MRT Line 1",
     nameBn: "এমআরটি লাইন ১",
     status: "Under construction",
-    lengthKm: 31.241,
+    lengthKm: 31.233,
     stationsCount: 21,
     route: "Airport route and Purbachal route (planned/under construction)",
     description:
@@ -50,7 +50,7 @@ export const MRT_LINES: MrtLine[] = [
     stations: [],
     color: "#c0392b",
     sources: [SOURCES.dmtclAtAGlance, SOURCES.wikipediaDhakaMetro],
-    updatedAt: "2026-05-07",
+    updatedAt: "2026-12-21",
   },
   {
     id: "mrt-line-5-northern",
@@ -65,14 +65,14 @@ export const MRT_LINES: MrtLine[] = [
     stations: [],
     color: "#5b4bdb",
     sources: [SOURCES.dmtclAtAGlance, SOURCES.wikipediaDhakaMetro],
-    updatedAt: "2026-05-07",
+    updatedAt: "2026-12-21",
   },
   {
     id: "mrt-line-5-southern",
     name: "MRT Line 5 (Southern Route)",
     nameBn: "এমআরটি লাইন ৫ (দক্ষিণ রুট)",
     status: "Approved",
-    lengthKm: 17.2,
+    lengthKm: 17.4,
     stationsCount: 15,
     route: "Gabtoli to Dasherkandi (Southern Route)",
     description:
@@ -80,7 +80,7 @@ export const MRT_LINES: MrtLine[] = [
     stations: [],
     color: "#7d5bd6",
     sources: [SOURCES.dmtclAtAGlance, SOURCES.wikipediaDhakaMetro],
-    updatedAt: "2026-05-07",
+    updatedAt: "2026-12-21",
   },
   {
     id: "mrt-line-2",
@@ -93,7 +93,7 @@ export const MRT_LINES: MrtLine[] = [
     stations: [],
     color: "#1e6bd6",
     sources: [SOURCES.dmtclAtAGlance, SOURCES.wikipediaDhakaMetro],
-    updatedAt: "2026-05-07",
+    updatedAt: "2026-12-21",
   },
   {
     id: "mrt-line-4",
@@ -106,7 +106,7 @@ export const MRT_LINES: MrtLine[] = [
     stations: [],
     color: "#d97706",
     sources: [SOURCES.dmtclAtAGlance, SOURCES.wikipediaDhakaMetro],
-    updatedAt: "2026-05-07",
+    updatedAt: "2026-12-21",
   },
 ];
 
