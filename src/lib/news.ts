@@ -86,6 +86,54 @@ function extractSourceFromTitle(title: string, fallback?: string): { cleanTitle:
   return { cleanTitle: title.trim(), source: fallback || "Unknown" };
 }
 
+type NewsApiArticle = {
+  title?: string;
+  url?: string;
+  publishedAt?: string;
+  description?: string;
+  source?: { name?: string };
+  language?: string;
+};
+
+async function fetchNewsApiFallback(fetchedAt: string): Promise<NewsItem[]> {
+  const key = process.env.NEWS_API_KEY;
+  if (!key) return [];
+  const endpoint = process.env.NEWS_API_ENDPOINT ?? "https://newsapi.org/v2/everything";
+  const params = new URLSearchParams({
+    q: '("Dhaka Metro Rail" OR DMTCL OR "MRT Line 6")',
+    language: "en",
+    sortBy: "publishedAt",
+    pageSize: "30",
+    apiKey: key,
+  });
+  try {
+    const res = await fetch(`${endpoint}?${params.toString()}`, { headers: { "User-Agent": "MetroRailBangladeshBot/1.0" }, cache: "no-store" });
+    if (!res.ok) return [];
+    const data = (await res.json()) as { articles?: NewsApiArticle[] };
+    return (data.articles ?? [])
+      .map((a) => {
+        if (!a.title || !a.url) return null;
+        const canonicalUrl = canonicalizeUrl(a.url);
+        const snippet = stripHtml(a.description ?? "").slice(0, 220);
+        return {
+          id: Buffer.from(canonicalUrl).toString("base64url").slice(0, 24),
+          title: a.title,
+          url: a.url,
+          canonicalUrl,
+          source: a.source?.name ?? "News API",
+          publishedAt: new Date(a.publishedAt ?? fetchedAt).toISOString(),
+          fetchedAt,
+          snippet,
+          language: "en" as const,
+          query: "News API fallback",
+        };
+      })
+      .filter((x): x is NewsItem => Boolean(x));
+  } catch {
+    return [];
+  }
+}
+
 function toNewsItem(item: Parser.Item, language: "en" | "bn", query: string, fetchedAt: string): NewsItem | null {
   const rawTitle = (item.title || "").trim();
   const url = (item.link || "").trim();
@@ -155,7 +203,8 @@ export async function fetchLiveNews(options?: { force?: boolean; limit?: number 
       }),
     );
 
-    const items = dedupe(results.flatMap((r) => (r.status === "fulfilled" ? r.value : [])));
+    let items = dedupe(results.flatMap((r) => (r.status === "fulfilled" ? r.value : [])));
+    if (items.length === 0) items = dedupe(await fetchNewsApiFallback(fetchedAt));
     if (items.length > 0) {
       await writeCache({ fetchedAt, items });
       return { items: items.slice(0, limit), fetchedAt, stale: false };
