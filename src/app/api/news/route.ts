@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { fetchLiveNews } from "@/lib/news";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 
-export const dynamic = "force-dynamic";
-
 export async function GET(request: Request) {
   const limited = rateLimit(`news:${clientKey(request)}`, 60, 60_000);
   if (!limited.allowed) {

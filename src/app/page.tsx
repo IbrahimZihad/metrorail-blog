@@ -1,69 +1,97 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
+import Link from "next/link";
+import { GuideFeed } from "@/components/GuideFeed";
+import { JsonLd } from "@/components/JsonLd";
+import { NewsTicker } from "@/components/NewsTicker";
+import { GUIDES } from "@/data/guides";
+import { MRT_LINES } from "@/data/lines";
+import { fetchLiveNews } from "@/lib/news";
+import { buildMetadata, metaDescription } from "@/lib/seo";
+import { breadcrumbSchema, graphSchema, organizationSchema, webPageSchema, websiteSchema } from "@/lib/schema";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-export default function Home() {
+export const metadata: Metadata = buildMetadata({
+  title: "Dhaka Metro Rail Guides, MRT Updates & Live News",
+  description: metaDescription("Independent Dhaka Metro Rail portal: MRT Line 6 stations, fares and passes, line status, commuter guides, and source-linked live metro news in English and Bangla."),
+  path: "/",
+  keywords: ["Dhaka Metro Rail", "Metro Rail Bangladesh", "MRT Line 6", "live metro news"],
+});
+
+async function getHomeNews() {
+  "use cache";
+  cacheLife("minutes");
+  return fetchLiveNews({ limit: 12 });
+}
+
+export default async function Home() {
+  const { items, fetchedAt, stale } = await getHomeNews();
+  const url = SITE_URL;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="mx-auto max-w-6xl px-4 py-8">
+      <JsonLd data={graphSchema([
+        websiteSchema(), organizationSchema(),
+        webPageSchema({ name: `${SITE_NAME} home`, description: "Dhaka Metro Rail guides and live news.", url }),
+        breadcrumbSchema([{ name: "Home", item: url }]),
+      ])} />
+
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-700 px-6 py-12 text-white sm:px-10 sm:py-16">
+        <div className="relative z-10 max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-200">Dhaka Metro Rail · DMTCL · MRT</p>
+          <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl">Ride smarter with source-backed metro rail information.</h1>
+          <p className="mt-4 text-lg text-emerald-50/90">MRT Line 6 stations, fares and passes, construction status, commuter guides, and live headlines — all in one place.</p>
+          <div className="mt-7 flex flex-wrap gap-3 text-sm font-semibold">
+            <Link href="/guides" className="rounded-xl bg-white px-5 py-3 text-emerald-900 hover:bg-emerald-50">Explore guides</Link>
+            <Link href="/news" className="rounded-xl border border-white/50 px-5 py-3 hover:bg-white/10">Live metro news</Link>
+            <Link href="/lines" className="rounded-xl border border-white/50 px-5 py-3 hover:bg-white/10">MRT line directory</Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="absolute -right-16 -top-16 size-72 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
+        <div className="absolute -bottom-24 right-24 size-64 rounded-full bg-emerald-300/20 blur-2xl" aria-hidden="true" />
+      </section>
+
+      <div className="mt-8"><NewsTicker items={items} fetchedAt={fetchedAt} /></div>
+
+      <section aria-label="Quick reference" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { href: "/lines/mrt-line-6", title: "MRT Line 6", text: "Stations, route, and current status." },
+          { href: "/stations", title: "Station explorer", text: "Search by name, area, or Bengali." },
+          { href: "/faq", title: "Fares & passes FAQ", text: "Verified guidance without invented numbers." },
+          { href: "/about", title: "Sources & method", text: "See every source and unconfirmed data point." },
+        ].map((card) => (
+          <Link key={card.href} href={card.href} className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-emerald-500 dark:border-slate-800 dark:bg-slate-900">
+            <h2 className="font-bold text-slate-900 dark:text-white">{card.title} →</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{card.text}</p>
+          </Link>
+        ))}
+      </section>
+
+      <section className="mt-14">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div><h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Editorial feed</h2><p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Guides written from public sources and updated with verification notes.</p></div>
+          <Link href="/guides" className="text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400">View all guides →</Link>
         </div>
-      </main>
+        <div className="mt-6"><GuideFeed guides={GUIDES} /></div>
+      </section>
+
+      <section className="mt-14">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div><h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Network at a glance</h2><p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Operational, under-construction, approved, and planned corridors.</p></div>
+          <Link href="/lines" className="text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Full line directory →</Link>
+        </div>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {MRT_LINES.map((line) => (
+            <Link key={line.id} href={`/lines/${line.id}`} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+              <span className="h-2 w-10 rounded-full" style={{ backgroundColor: line.color }} aria-hidden="true" />
+              <span className="flex-1"><span className="block font-semibold">{line.name}</span><span className="block text-xs text-slate-500">{line.status}</span></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {stale && <p className="mt-10 rounded-xl bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">Live news is temporarily serving cached data. Check the news page for the latest fetch status.</p>}
     </div>
   );
 }

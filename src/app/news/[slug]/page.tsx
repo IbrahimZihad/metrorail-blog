@@ -7,6 +7,9 @@ import { fetchLiveNews } from "@/lib/news";
 import { buildMetadata } from "@/lib/seo";
 import { websiteSchema, organizationSchema, webPageSchema, breadcrumbSchema, newsArticleSchema, graphSchema } from "@/lib/schema";
 
+// News detail data is runtime-only (live feed + dynamic slug).
+export const instant = false;
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

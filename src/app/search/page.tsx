@@ -10,6 +10,9 @@ import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, graphSchema, organizationSchema, webPageSchema, websiteSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 
+// Search results depend on request-time search params.
+export const instant = false;
+
 type Props = { searchParams: Promise<{ q?: string | string[] }> };
 
 function readQuery(value?: string | string[]) {
@@ -49,7 +52,7 @@ export default async function SearchPage({ searchParams }: Props) {
       ])} />
       <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Search Metro Rail Bangladesh</h1>
       <form action="/search" method="get" className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <input name="q" defaultValue={q} placeholder="Try \"MRT Pass\", \"Motijheel\", or \"Line 6\"" className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-900" />
+        <input name="q" defaultValue={q} placeholder={'Try "MRT Pass", "Motijheel", or "Line 6"'} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-900" />
         <button type="submit" className="rounded-xl bg-emerald-700 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-800">Search</button>
       </form>
 

@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { fetchLiveNews } from "@/lib/news";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 
-export const dynamic = "force-dynamic";
-
 function isAuthorized(request: Request): boolean {
   const expected = process.env.NEWS_REFRESH_TOKEN ?? process.env.CRON_SECRET;
   if (!expected) return process.env.NODE_ENV !== "production";

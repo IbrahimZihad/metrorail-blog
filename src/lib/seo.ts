@@ -108,7 +108,7 @@ export function buildMetadata({
   const ogImage =
     image ??
     absoluteUrl(
-      `/opengraph-image?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(section ?? SITE_NAME)}`,
+      `/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(section ?? SITE_NAME)}`,
     );
   const ogLocale = locale === "bn" ? SITE_LOCALE_BN : SITE_LOCALE_EN;
   const altLocale = locale === "bn" ? SITE_LOCALE_EN : SITE_LOCALE_BN;

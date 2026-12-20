@@ -3,15 +3,14 @@
 import { useEffect, useState } from "react";
 
 export function LanguageToggle() {
-  const [lang, setLang] = useState<"en" | "bn">("en");
+  const [lang, setLang] = useState<"en" | "bn">(() => {
+    if (typeof window === "undefined") return "en";
+    return window.localStorage.getItem("mrb-language") === "bn" ? "bn" : "en";
+  });
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("mrb-language");
-    if (saved === "bn") {
-      setLang("bn");
-      document.documentElement.lang = "bn";
-    }
-  }, []);
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   function toggle() {
     const next = lang === "en" ? "bn" : "en";

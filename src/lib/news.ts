@@ -3,7 +3,7 @@ import { readFile, writeFile, mkdir } from "fs/promises";
 import path from "path";
 import type { NewsItem } from "./types";
 
-const CACHE_DIR = path.join(process.cwd(), ".cache");
+const CACHE_DIR = process.env.NEWS_CACHE_DIR ?? (process.env.VERCEL ? "/tmp/metrorail-cache" : path.join(process.cwd(), ".cache"));
 const CACHE_FILE = path.join(CACHE_DIR, "news.json");
 const TTL_MS = 15 * 60 * 1000;
 
@@ -110,25 +110,23 @@ async function fetchNewsApiFallback(fetchedAt: string): Promise<NewsItem[]> {
     const res = await fetch(`${endpoint}?${params.toString()}`, { headers: { "User-Agent": "MetroRailBangladeshBot/1.0" }, cache: "no-store" });
     if (!res.ok) return [];
     const data = (await res.json()) as { articles?: NewsApiArticle[] };
-    return (data.articles ?? [])
-      .map((a) => {
-        if (!a.title || !a.url) return null;
-        const canonicalUrl = canonicalizeUrl(a.url);
-        const snippet = stripHtml(a.description ?? "").slice(0, 220);
-        return {
-          id: Buffer.from(canonicalUrl).toString("base64url").slice(0, 24),
-          title: a.title,
-          url: a.url,
-          canonicalUrl,
-          source: a.source?.name ?? "News API",
-          publishedAt: new Date(a.publishedAt ?? fetchedAt).toISOString(),
-          fetchedAt,
-          snippet,
-          language: "en" as const,
-          query: "News API fallback",
-        };
-      })
-      .filter((x): x is NewsItem => Boolean(x));
+    return (data.articles ?? []).flatMap((a): NewsItem[] => {
+      if (!a.title || !a.url) return [];
+      const canonicalUrl = canonicalizeUrl(a.url);
+      const snippet = stripHtml(a.description ?? "").slice(0, 220);
+      return [{
+        id: Buffer.from(canonicalUrl).toString("base64url").slice(0, 24),
+        title: a.title,
+        url: a.url,
+        canonicalUrl,
+        source: a.source?.name ?? "News API",
+        publishedAt: new Date(a.publishedAt ?? fetchedAt).toISOString(),
+        fetchedAt,
+        snippet,
+        language: "en" as const,
+        query: "News API fallback",
+      }];
+    });
   } catch {
     return [];
   }
@@ -138,7 +136,7 @@ function toNewsItem(item: Parser.Item, language: "en" | "bn", query: string, fet
   const rawTitle = (item.title || "").trim();
   const url = (item.link || "").trim();
   if (!rawTitle || !url) return null;
-  const { cleanTitle, source } = extractSourceFromTitle(rawTitle, item.creator || item.author);
+  const { cleanTitle, source } = extractSourceFromTitle(rawTitle, item.creator);
   const publishedAt = item.isoDate || item.pubDate || new Date().toISOString();
   const snippet = stripHtml(item.contentSnippet || item.content || item.summary || "").slice(0, 220);
   const canonicalUrl = canonicalizeUrl(url);
