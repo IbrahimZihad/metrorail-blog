@@ -14,6 +14,12 @@ export const SOURCES = {
     sourceUrl: "https://dmtcl.gov.bd/",
     fetchedAt: FETCHED_AT,
   },
+  dmtclServiceHours: {
+    sourceName: "DMTCL - Metro Rail Service Hours Notice (16 October 2025)",
+    sourceUrl: "https://dmtcl.gov.bd/pages/notices/মেট্রোরেল-চলাচলের-সময়-বৃদ্ধি-b50291-6922f2dbdbfbab28ce0db17e",
+    fetchedAt: FETCHED_AT,
+    note: "Official terminal departure times; the notice does not provide station-by-station arrival and departure times.",
+  },
   wikipediaDhakaMetro: {
     sourceName: "Wikipedia - Dhaka Metro Rail",
     sourceUrl: "https://en.wikipedia.org/wiki/Dhaka_Metro_Rail",

@@ -54,7 +54,19 @@ export function StationExplorer({ stations }: { stations: Station[] }) {
             {s.nameBn && <p className="text-sm text-slate-500">{s.nameBn}</p>}
             <p className="mt-2 text-xs text-slate-500">{s.lineId}{s.area ? ` · ${s.area}` : ""}</p>
             {s.notes && <p className="mt-2 text-xs text-slate-500">{s.notes}</p>}
-            <a href={s.sources[0]?.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Source ↗</a>
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.name} Metro Station, Dhaka`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+              >
+                View on Google Maps ↗
+              </a>
+              {s.sources[0] && (
+                <a href={s.sources[0].sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Source ↗</a>
+              )}
+            </div>
           </li>
         ))}
       </ol>
