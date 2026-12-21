@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { getLineById, MRT_LINES } from "@/data/lines";
 import { getStationsByLine } from "@/data/stations";
@@ -27,7 +28,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default async function LineDetailPage({ params }: Props) {
+export default function LineDetailPage({ params }: Props) {
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-10">
+      <nav className="text-xs text-slate-500"><Link href="/lines">← All MRT lines</Link></nav>
+      <Suspense
+        fallback={
+          <div className="mt-8 rounded-2xl border border-slate-200 p-6 dark:border-slate-800" role="status">
+            <p className="text-sm text-slate-500">Loading MRT line details...</p>
+          </div>
+        }
+      >
+        <LineDetailContent params={params} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function LineDetailContent({ params }: Props) {
   const { slug } = await params;
   const line = getLineById(slug);
   if (!line) notFound();
@@ -35,7 +53,7 @@ export default async function LineDetailPage({ params }: Props) {
   const url = `${SITE_URL}/lines/${slug}`;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
+    <>
       <JsonLd data={graphSchema([
         websiteSchema(), organizationSchema(),
         webPageSchema({ name: line.name, description: line.description, url, dateModified: line.updatedAt }),
@@ -43,7 +61,6 @@ export default async function LineDetailPage({ params }: Props) {
         transitRouteSchema(line, url),
         stationListSchema(line, stations, url),
       ])} />
-      <nav className="text-xs text-slate-500"><Link href="/lines">← All MRT lines</Link></nav>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <span className="h-4 w-20 rounded-full" style={{ backgroundColor: line.color }} aria-hidden="true" />
         <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold dark:bg-slate-800">{line.status}</span>
@@ -85,6 +102,6 @@ export default async function LineDetailPage({ params }: Props) {
         </ul>
         <p className="mt-4 text-xs text-slate-500">Data last reviewed: {formatDate(line.updatedAt)}</p>
       </section>
-    </div>
+    </>
   );
 }
