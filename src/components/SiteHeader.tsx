@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LanguageToggle } from "./LanguageToggle";
@@ -33,11 +34,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="flex items-center gap-3" aria-label={`${SITE_NAME} home`} onClick={() => setOpen(false)}>
-          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-emerald-700 to-teal-600 text-white shadow-sm" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="4" y="3" width="16" height="14" rx="3" /><path d="M4 11h16M8 21l2-4m6 4-2-4M8.5 14.5h.01M15.5 14.5h.01" />
-            </svg>
-          </span>
+          <Image src="/logo.png" alt="" width={44} height={44} priority className="size-10 rounded-xl object-contain" aria-hidden="true" />
           <span>
             <span className="block text-base font-extrabold tracking-tight text-slate-900 dark:text-white">{SITE_NAME}</span>
             <span className="block text-[11px] text-slate-500 dark:text-slate-400">Dhaka MRT · Fares · Routes · News</span>

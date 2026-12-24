@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SourceLogo } from "./SourceLogo";
 import { SOURCE_BRANDS } from "@/data/source-logos";
@@ -14,7 +15,10 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl space-y-8 px-4">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <h2 className="font-bold text-foreground">{SITE_NAME}</h2>
+            <div className="flex items-center gap-2.5">
+              <Image src="/logo.png" alt="" width={36} height={36} className="size-9 rounded-lg object-contain" aria-hidden="true" />
+              <h2 className="font-bold text-foreground">{SITE_NAME}</h2>
+            </div>
             <p className="mt-2 text-slate-600 dark:text-slate-400">
               Independent commuter information portal for Dhaka Metro Rail. Not affiliated with DMTCL. Always verify service changes on official DMTCL channels.
             </p>

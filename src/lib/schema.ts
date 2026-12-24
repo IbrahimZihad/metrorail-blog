@@ -1,4 +1,5 @@
-import { SITE_NAME, SITE_URL, PUBLISHER } from "./site";
+import { ogImageUrl } from "./seo";
+import { PUBLISHER, SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE, SITE_URL } from "./site";
 import type { Guide, MrtLine, NewsItem, Station } from "./types";
 
 export function websiteSchema() {
@@ -7,7 +8,9 @@ export function websiteSchema() {
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL,
     name: SITE_NAME,
+    description: SITE_DESCRIPTION,
     inLanguage: ["en", "bn"],
+    image: SITE_OG_IMAGE,
     publisher: { "@id": `${SITE_URL}/#organization` },
     potentialAction: {
       "@type": "SearchAction",
@@ -26,12 +29,45 @@ export function organizationSchema() {
     "@id": `${SITE_URL}/#organization`,
     name: PUBLISHER.name,
     url: PUBLISHER.url,
-    logo: { "@type": "ImageObject", url: PUBLISHER.logo },
-    sameAs: PUBLISHER.sameAs,
+    description: PUBLISHER.description,
+    logo: {
+      "@type": "ImageObject",
+      url: PUBLISHER.logo,
+      width: 512,
+      height: 512,
+    },
   };
 }
 
-export function webPageSchema(args: { name: string; description: string; url: string; type?: string; datePublished?: string; dateModified?: string; inLanguage?: string }) {
+export function subjectSchema() {
+  return {
+    "@type": "Thing",
+    "@id": `${SITE_URL}/#dhaka-metro-rail`,
+    name: "Dhaka Metro Rail",
+    alternateName: ["Dhaka MRT", "Mass Rapid Transit Dhaka"],
+    description: "Mass rapid transit system serving Dhaka, Bangladesh, operated by DMTCL.",
+    sameAs: ["https://en.wikipedia.org/wiki/Dhaka_Metro_Rail"],
+  };
+}
+
+export function webPageSchema(args: {
+  name: string;
+  description: string;
+  url: string;
+  type?: string;
+  datePublished?: string;
+  dateModified?: string;
+  inLanguage?: string;
+}) {
+  const imageId = `${args.url}#primaryimage`;
+  const primaryImage = {
+    "@type": "ImageObject",
+    "@id": imageId,
+    url: ogImageUrl(args.name),
+    width: 1200,
+    height: 630,
+    caption: args.name,
+  };
   return {
     "@type": args.type ?? "WebPage",
     "@id": `${args.url}#webpage`,
@@ -39,7 +75,10 @@ export function webPageSchema(args: { name: string; description: string; url: st
     name: args.name,
     description: args.description,
     isPartOf: { "@id": `${SITE_URL}/#website` },
-    about: { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    about: { "@id": `${SITE_URL}/#dhaka-metro-rail` },
+    primaryImageOfPage: { "@id": imageId },
+    image: primaryImage,
     inLanguage: args.inLanguage ?? "en",
     ...(args.datePublished ? { datePublished: args.datePublished } : {}),
     ...(args.dateModified ? { dateModified: args.dateModified } : {}),
@@ -71,26 +110,34 @@ export function articleSchema(guide: Guide, url: string) {
     author: { "@id": `${SITE_URL}/#organization` },
     publisher: { "@id": `${SITE_URL}/#organization` },
     mainEntityOfPage: { "@id": `${url}#webpage` },
-    image: [`${SITE_URL}/opengraph-image?title=${encodeURIComponent(guide.title)}&subtitle=${encodeURIComponent(guide.category)}`],
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    image: [ogImageUrl(guide.title, guide.category)],
     keywords: guide.tags.join(", "),
     articleSection: guide.category,
+    wordCount: guide.body.split(/\s+/).filter(Boolean).length,
     citation: guide.sources.map((s) => s.sourceUrl),
   };
 }
 
-export function newsArticleSchema(item: NewsItem) {
+export function newsArticleSchema(item: NewsItem, pageUrl: string) {
   return {
     "@type": "NewsArticle",
-    "@id": `${item.canonicalUrl}#news`,
+    "@id": `${pageUrl}#news`,
     headline: item.title,
+    description: item.snippet,
     datePublished: item.publishedAt,
     dateModified: item.publishedAt,
     inLanguage: item.language,
-    url: item.url,
-    mainEntityOfPage: item.url,
-    description: item.snippet,
+    url: pageUrl,
+    mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    image: [ogImageUrl(item.title.slice(0, 100), item.source)],
+    author: { "@type": "Organization", name: item.source },
     publisher: { "@type": "Organization", name: item.source },
+    copyrightHolder: { "@type": "Organization", name: item.source },
+    isAccessibleForFree: true,
     isBasedOn: item.url,
+    citation: item.url,
   };
 }
 
@@ -122,19 +169,35 @@ export function stationListSchema(line: MrtLine, stations: Station[], url: strin
 
 export function transitRouteSchema(line: MrtLine, url: string) {
   return {
-    "@type": "PublicTransportRoute", // schema.org type for transit route context
-    "@id": `${url}#route`,
+    "@type": "Service",
+    "@id": `${url}#service`,
     name: line.name,
     alternateName: line.nameBn,
     description: line.description,
+    serviceType: "Dhaka MRT line",
     url,
     provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: { "@type": "City", name: "Dhaka" },
+    additionalProperty: [
+      { "@type": "PropertyValue", name: "Project status", value: line.status },
+      ...(line.route ? [{ "@type": "PropertyValue", name: "Route", value: line.route }] : []),
+    ],
   };
 }
 
 export function graphSchema(nodes: Record<string, unknown>[]) {
+  // Every page shares the site-level identity and subject nodes, de-duplicated by @id.
+  const seen = new Set<string>();
+  const unique = [websiteSchema(), organizationSchema(), subjectSchema(), ...nodes].filter((node) => {
+    const id = node["@id"];
+    if (typeof id === "string") {
+      if (seen.has(id)) return false;
+      seen.add(id);
+    }
+    return true;
+  });
   return {
     "@context": "https://schema.org",
-    "@graph": nodes,
+    "@graph": unique,
   };
 }

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = items.find((n) => n.id === slug);
   if (!item) return buildMetadata({ title: "News item", description: "News item from aggregated metro rail coverage.", path: `/news/${slug}` });
   return buildMetadata({
-    title: item.title.length > 60 ? `${item.title.slice(0, 56)}...` : item.title,
+    title: item.title,
     description: item.snippet || "Read the original source for full details of this Dhaka metro rail news item.",
     path: `/news/${slug}`,
     keywords: [item.source, item.language === "bn" ? "মেট্রোরেল আজকের খবর" : "Dhaka Metro Rail live news"],
@@ -47,7 +47,7 @@ export default async function NewsDetailPage({ params }: Props) {
         organizationSchema(),
         webPageSchema({ name: item.title, description: item.snippet, url, type: "WebPage", datePublished: item.publishedAt, inLanguage: item.language }),
         breadcrumbSchema([{ name: "Home", item: SITE_URL }, { name: "News", item: `${SITE_URL}/news` }, { name: item.title, item: url }]),
-        newsArticleSchema(item),
+        newsArticleSchema(item, url),
       ])} />
       <nav className="text-xs text-slate-500 dark:text-slate-400"><Link href="/news">← Live News</Link></nav>
       <p className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
