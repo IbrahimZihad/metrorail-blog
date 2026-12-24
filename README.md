@@ -1,16 +1,16 @@
-# Metro Rail Bangladesh
+# Dhaka Metro Blog
 
-An independent, source-aware Next.js portal for Dhaka Metro Rail (DMTCL/MRT): commuter guides, MRT line and station directories, fares/passes FAQ, and a live news feed built from publisher headlines.
+An independent, source-aware Next.js portal for Dhaka Metro Rail (DMTCL/MRT): fare chart and calculator, MRT Pass and Rapid Pass instructions, timetable, MRT network map and all line routes, commuter guides, station directory, FAQ, and a live news feed built from publisher headlines.
 
 > Not affiliated with DMTCL. Always verify travel decisions against official DMTCL notices.
 
 ## Stack
 
-- Next.js App Router (TypeScript, Tailwind CSS)
+- Next.js App Router (TypeScript, Tailwind CSS, light/dark themes)
 - `rss-parser` for Google News RSS
 - `gray-matter`, `remark`, `remark-html`, `remark-gfm` for Markdown guides
-- `reading-time` and `zod` installed for future content tooling
-- JSON cache with ISR/SWR-style revalidation
+- `reading-time` and `zod` installed for content tooling
+- JSON cache with 15-minute freshness and stale fallback
 
 ## Getting started
 
@@ -50,13 +50,13 @@ If neither refresh secret is configured, the refresh endpoint is open only in de
 
 ## News pipeline
 
-- Sources: Google News RSS search feeds for `Dhaka Metro Rail`, `MRT Line 6 Dhaka`, `DMTCL Bangladesh`, and Bangla `ঢাকা মেট্রোরেল`.
+- Sources: Google News RSS search feeds for `Dhaka Metro Rail`, `MRT Line 6 Dhaka`, `DMTCL Bangladesh`, and Bangla `ঢাকা মেট্রোরেল`; optional News API fallback.
 - Normalization: strips HTML snippets, parses publisher from the RSS title suffix, standardizes timestamps to ISO, canonicalizes URLs by removing tracking parameters and hashes.
 - Deduplication: canonical URL match plus normalized title similarity (Jaccard-style token overlap ≥ 0.82) within the same language.
 - Cache: `.cache/news.json` locally (`/tmp/metrorail-cache/news.json` on Vercel). Fresh for 15 minutes, then refreshed on the next request.
 - Offline fallback: if feeds fail and a cache exists, stale items are served with a `stale` flag and a UI notice.
-- Optional fallback: if Google News yields no items and `NEWS_API_KEY` is present, `NEWS_API_ENDPOINT` is queried.
-- Attribution: items show publisher, timestamp, snippet, language, and a link to the original publisher. Full articles are never stored or republished.
+- Attribution: items show publisher logo, publisher name, timestamp, snippet, language, and a link to the original article. Full articles are never stored or republished.
+- Live news page: language/publisher/keyword filters plus pagination (12 headlines per page).
 
 ### Endpoints
 
@@ -95,9 +95,9 @@ Reusable helpers live in `src/lib/seo.ts` and `src/lib/schema.ts`.
 
 Every route includes:
 
-- Unique `<title>` using root template `%s | Metro Rail Bangladesh`
+- Unique `<title>` using root template `%s | Dhaka Metro Blog`
 - Unique 140–160 character meta descriptions
-- 60+ bilingual keyword bank plus dynamic page keywords
+- 70+ bilingual keyword bank plus dynamic page keywords
 - Canonical URL, `robots` with `index,follow,max-image-preview:large,max-snippet:-1`
 - `hreflang` links for `en`, `bn`, and `x-default`
 - Open Graph and Twitter `summary_large_image` metadata
@@ -111,11 +111,13 @@ Bangla readiness: EN/BN RSS ingestion, Bangla keyword bank, localized metadata f
 
 Seeded reference data lives in:
 
-- `src/data/sources.ts` — every source with `sourceName`, `sourceUrl`, and `fetchedAt`
-- `src/data/lines.ts` — MRT line directory
+- `src/data/sources.ts` — every source with `sourceName`, `sourceUrl`, `fetchedAt`, and local logo
+- `src/data/fares.ts` — 16×16 MRT Line 6 fare matrix, interval bands, and source lists
+- `src/data/lines.ts` — all six MRT lines, routes, stations, interchanges, and status
 - `src/data/stations.ts` — MRT Line 6 station sequence and Kamalapur status
 - `src/data/guides.ts` — Markdown guides
-- `src/data/faq.ts` — FAQ answers and citations
+- `src/data/faq.ts` — FAQ answers and citations (including lost-ticket/lost-card rules)
+- `src/data/source-logos.ts` — local logos and monogram fallbacks for reference sites and news publishers
 - `src/lib/types.ts` — shared types
 
 Uncertain values are labelled **Unconfirmed / Pending official update** rather than given invented numbers.
@@ -124,22 +126,27 @@ Uncertain values are labelled **Unconfirmed / Pending official update** rather t
 
 | Source | URL |
 |---|---|
+| Dhaka Metro Rail Guide — Fare Chart | https://dhakametrorail.org/fares/ |
+| MetroDhaka — Fares & Tickets | https://metrodhaka.com/fares-and-tickets/ |
+| MetroDhaka — MRT Pass | https://metrodhaka.com/mrt-pass/ |
+| MetroDhaka — Schedule | https://metrodhaka.com/schedule/ |
 | DMTCL — At a Glance | https://dmtcl.gov.bd/site/page/ccdc49ad-c632-4953-bbce-acfdad3e830d/At-a-Glance-Dhaka-Mass-Transit-Company-Limited |
 | DMTCL — Home | https://dmtcl.gov.bd/ |
 | Wikipedia — Dhaka Metro Rail | https://en.wikipedia.org/wiki/Dhaka_Metro_Rail |
+| Wikipedia — Dhaka MRT Network (en) map | https://en.wikipedia.org/wiki/File:Dhaka_MRT_Network_(en).svg |
 | Wikipedia — MRT Line 6 | https://en.wikipedia.org/wiki/MRT_Line_6_(Dhaka_Metro) |
 | The Daily Star — Dhaka metro rail tag | https://www.thedailystar.net/tags/dhaka-metro-rail |
 | Google News RSS (EN/BN) | https://news.google.com/rss/ |
 
-Dynamic news headlines come from the original publishers linked in the feed. Their names and URLs are visible in `/news` and `/api/news`.
+Images in `public/images` (network map and station/train photos) and publisher/reference logos in `public/logos` are stored locally. Wikimedia Commons images are CC BY-SA 4.0 with credits on `/about` and the pages where they appear.
 
 ## Unconfirmed / pending official update
 
-- Exact current fare chart and concession amounts
-- First/last train times and Friday/holiday timetable
-- Kamalapur station opening timeline
+- Kamalapur station opening timeline for MRT Line 6
+- Station-by-station clock arrival and departure times
 - Final alignment, station list, and delivery dates for planned MRT corridors
 - Contract values and construction progress percentages not backed by a current official notice
+- Holiday and special-event service changes not yet announced by DMTCL
 
 ## Legal and attribution
 

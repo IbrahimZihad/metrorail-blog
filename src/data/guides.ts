@@ -9,56 +9,55 @@ export const GUIDES: Guide[] = [
     title: "Dhaka Metro Rail Overview: What Riders Should Know",
     titleBn: "ঢাকা মেট্রোরেল সংক্ষিপ্ত পরিচিতি",
     excerpt:
-      "A factual overview of Dhaka Metro Rail (MRT), the operator DMTCL, and the current state of MRT Line 6 with source-backed notes.",
-    excerptBn: "ডিএমটিসিএল, এমআরটি লাইন ৬ এবং ঢাকা মেট্রোরেলের বর্তমান অবস্থা নিয়ে তথ্যভিত্তিক পরিচিতি।",
+      "A concise, source-backed overview of Dhaka Metro Rail, DMTCL, and the operational MRT Line 6 section.",
+    excerptBn: "ডিএমটিসিএল, এমআরটি লাইন ৬ এবং ঢাকা মেট্রোরেলের বর্তমান অবস্থা সংক্ষেপে।",
     category: "Guide",
     tags: ["MRT Line 6", "DMTCL", "Dhaka Metro Rail", "Overview"],
     language: "en",
     publishedAt: "2026-12-21",
-    updatedAt: "2026-12-21",
-    readingTime: "5 min read",
+    updatedAt: "2026-12-24",
+    readingTime: "3 min read",
     sources: commonSources,
     body: `## What is Dhaka Metro Rail?
 
-Dhaka Metro Rail is Bangladesh's mass rapid transit (MRT) system serving Dhaka. It is commonly known as Dhaka Metro and is developed under the Road Transport and Highways Division with Dhaka Mass Transit Company Limited (DMTCL) as the implementing/operating company.
+Dhaka Metro Rail is Bangladesh's mass rapid transit (MRT) system for Dhaka. It is developed under the Road Transport and Highways Division, with Dhaka Mass Transit Company Limited (DMTCL) as the implementing and operating company.
 
-## Current operations (verified context)
+## Current operations
 
 - **MRT Line 6** is the first operational metro rail line in Bangladesh.
-- Public sources report the operational section as **Uttara North to Motijheel** (Line 6), with extension work toward **Kamalapur**.
-- For real-time service notices, station closures, schedule changes, and official instructions, always check DMTCL's official channels.
+- The operational section runs from **Uttara North to Motijheel** (16 stations). The **Kamalapur** extension is under construction.
+- For real-time service notices, station closures, and schedule changes, check DMTCL's official channels.
 
-## Why it matters
+## Quick links
 
-Dhaka Metro Rail provides a grade-separated rapid transit option intended to reduce travel time and pressure on road transport in major corridors, especially along the Uttara–Mirpur–Agargaon–Farmgate–Motijheel route.
+- [Fare chart and calculator](/fares) for every station pair.
+- [Passes and ticketing](/passes) for MRT Pass and Rapid Pass steps.
+- [Timetable](/timetable) for first and last trains and interval bands.
+- [MRT network map](/map) for all planned and operational lines.
 
-## Important caution
+## Verification note
 
-Fares, exact opening hours, and temporary service changes can change by official notice. This site labels uncertain details as **Unconfirmed / Pending official update** when an official current notice is not available.
-
-## Sources
-
-Use the citations at the bottom of this page for the source links and retrieval dates.`,
+Fares, hours, and service notices can change. Uncertain details are labelled **Unconfirmed / Pending official update**.`,
   },
   {
     slug: "mrt-line-6-stations-and-route",
-    title: "MRT Line 6 Stations and Route Guide (Uttara to Motijheel)",
+    title: "MRT Line 6 Stations and Route (Uttara North to Motijheel)",
     titleBn: "এমআরটি লাইন ৬ স্টেশন ও রুট গাইড",
     excerpt:
-      "Station list for MRT Line 6 from Uttara North to Motijheel, including Kamalapur extension status and commuter planning tips.",
+      "The 16 operational MRT Line 6 stations, the Kamalapur extension status, and practical travel tips.",
     excerptBn: "উত্তরা উত্তর থেকে মতিঝিল পর্যন্ত এমআরটি লাইন ৬ স্টেশনের তালিকা ও যাত্রা পরিকল্পনার টিপস।",
     category: "Operations",
     tags: ["MRT Line 6", "Stations", "Route", "Uttara to Motijheel"],
     language: "en",
     publishedAt: "2026-12-21",
-    updatedAt: "2026-12-21",
-    readingTime: "4 min read",
+    updatedAt: "2026-12-24",
+    readingTime: "3 min read",
     sources: [SOURCES.wikipediaLine6, SOURCES.dmtclAtAGlance],
     body: `## MRT Line 6 route
 
-MRT Line 6 runs along Dhaka's key north-south corridor. Public references list the line as Uttara North to Motijheel (operational) with Kamalapur as an extension station.
+MRT Line 6 runs along Dhaka's north–south corridor from Uttara North to Motijheel, with Kamalapur under construction.
 
-## Operational stations (Line 6)
+## Operational stations
 
 1. Uttara North
 2. Uttara Center
@@ -77,150 +76,148 @@ MRT Line 6 runs along Dhaka's key north-south corridor. Public references list t
 15. Bangladesh Secretariat
 16. Motijheel
 
-## Extension / under construction (context)
+## Extension
 
-- **Kamalapur** is listed as the extension station. Opening date/timeline: **Unconfirmed / Pending official update** (check DMTCL notices before travel planning).
+**Kamalapur:** under construction; opening date **Unconfirmed / Pending official update**.
 
-## Commuter planning tips
+## Travel tips
 
-- Check the latest DMTCL notice before travel on Fridays, holidays, or special-event days.
-- Arrive early during peak hours and follow station queue/signage instructions.
-- Keep your MRT/Rapid Pass or ticket ready before gate entry.
-`,
+- Check DMTCL notices before travelling on Fridays, holidays, or event days.
+- Keep your ticket or pass ready before the gate.
+- See the [timetable](/timetable) and [fare chart](/fares) before you set off.`,
   },
   {
     slug: "mrt-rapid-pass-and-ticket-basics",
-    title: "MRT Pass, Rapid Pass, and Ticket Basics for Dhaka Metro",
+    title: "MRT Pass, Rapid Pass, and Ticket Basics",
     titleBn: "এমআরটি পাস, র‍্যাপিড পাস ও টিকিটের মৌলিক তথ্য",
     excerpt:
-      "How metro cards and tickets are generally used, with safety notes and a reminder to verify current fare/rules from DMTCL.",
-    excerptBn: "মেট্রোরেল কার্ড ও টিকিট ব্যবহারের সাধারণ নিয়ম এবং ডিএমটিসিএল থেকে ভাড়া/নিয়ম যাচাই করার পরামর্শ।",
+      "How to buy, recharge, and replace an MRT Pass or Rapid Pass, plus Single Journey Ticket rules.",
+    excerptBn: "এমআরটি পাস ও র‍্যাপিড পাস কেনা, রিচার্জ ও হারানোর নিয়ম সংক্ষেপে।",
     category: "Fares & Passes",
     tags: ["MRT Pass", "Rapid Pass", "Ticket", "Fare"],
     language: "en",
     publishedAt: "2026-12-21",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-24",
     readingTime: "4 min read",
-    sources: [SOURCES.dmtclHome, SOURCES.wikipediaDhakaMetro, SOURCES.dailyStarTag],
-    body: `## Cards and tickets
+    sources: [SOURCES.metroDhakaPass, SOURCES.metroDhakaFares, SOURCES.dhakaMetroRailFares],
+    body: `## Cards and tickets at a glance
 
-Dhaka Metro Rail commuters commonly use single-journey tickets and rechargeable cards (including MRT Pass/Rapid Pass ecosystem references in public reporting). Exact card availability, recharge methods, and discounts can change.
+| Option | Price | Discount | Notes |
+|---|---|---|---|
+| Single Journey Ticket | ৳20–৳100 | — | Single-use card; valid until midnight; exit gate keeps it. |
+| MRT Pass | ৳500 (৳200 deposit + ৳300 credit) | 10% off | Issued by DMTCL; valid 10 years; max balance ৳10,000. |
+| Rapid Pass | ৳400 (৳200 deposit + ৳200 credit) | 10% off | Issued by DTCA; no fixed expiry; also works on selected buses. |
 
-## What to verify before relying on a fare
+## How to buy an MRT Pass
 
-- Current fare chart for your origin/destination.
-- Card registration/recharge process.
-- Discount eligibility (students/seniors/freedom fighters/persons with disabilities) and required documents.
-- Refund/replacement rules for lost cards.
+1. Visit the ticket office (TOM) at any MRT Line 6 station.
+2. Fill in the registration form (carry your National ID or passport if asked).
+3. Pay ৳500: ৳200 is a refundable security deposit and ৳300 is ready-to-use credit.
+4. Tap the card at the entry gate and again at the exit gate; the fare is deducted automatically with a 10% discount.
 
-**Status:** Specific fare amounts and discount rules are not hardcoded here unless confirmed by an official current DMTCL notice. Treat unverified numbers as **Unconfirmed / Pending official update**.
+## How to buy a Rapid Pass
 
-## Practical tips
+Buy it at station ticket counters or Dutch-Bangla Bank Rapid Pass booths inside all 16 stations (and at selected bus counters). Register the card on the Rapid Pass website or app; only a registered card can be refunded or re-issued with its balance.
 
-- Tap/scan as instructed at gates; keep your card/ticket until exit.
-- Maintain sufficient balance before entering.
-- Use official DMTCL channels for lost-card or recharge issues.
-`,
+## Recharge and balance
+
+Top up at ticket vending machines (TVMs), the ticket office (TOM), or the Excess Fare Office (EFO). Since 25 November 2025, registered MRT and Rapid Passes can also be topped up online (৳100–৳5,000); the amount is written to the card when you tap it on an Add Value Machine at a station. There is no public online balance check: view it on the gate display, at a TVM, or at the ticket office.
+
+## Lost or damaged card
+
+Apply at the ticket office with the prescribed form. Re-issuing a lost MRT Pass costs ৳400 (৳200 deposit + ৳200 processing); a damaged pass costs ৳200. For a registered Rapid Pass, report the loss on 02226603745; re-issue costs ৳400. Unused balances transfer to the replacement card.
+
+Full details: [Passes & tickets](/passes).`,
   },
   {
     slug: "metro-rail-safety-rules-and-etiquette",
     title: "Dhaka Metro Rail Safety, Rules, and Commuter Etiquette",
     titleBn: "মেট্রোরেল নিরাপত্তা, নিয়ম ও যাত্রী শিষ্টাচার",
     excerpt:
-      "Essential commuter etiquette and safety guidance for Dhaka Metro Rail, based on common transit rules and official-safety-first practice.",
+      "Essential safety habits, station rules, and fare-area time limits for Dhaka Metro Rail riders.",
     excerptBn: "ঢাকা মেট্রোরেলে নিরাপদ ও শিষ্টাচারপূর্ণ ভ্রমণের জন্য গুরুত্বপূর্ণ নির্দেশনা।",
     category: "Safety & Policy",
     tags: ["Safety", "Rules", "Commuter guide", "DMTCL"],
     language: "en",
     publishedAt: "2026-12-21",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-24",
     readingTime: "3 min read",
-    sources: [SOURCES.dmtclHome, SOURCES.wikipediaDhakaMetro],
+    sources: [SOURCES.dmtclHome, SOURCES.metroDhakaFares, SOURCES.metroDhakaPass],
     body: `## Safety basics
 
 - Stand behind the platform safety line and follow staff instructions.
-- Do not rush doors; wait for passengers to exit first.
-- Keep bags clear of closing doors and avoid blocking aisles.
+- Let passengers exit before boarding, and keep bags clear of closing doors.
 - In an emergency, follow official announcements and station staff.
 
 ## Rules and etiquette
 
-- Follow DMTCL's prohibited items and conduct rules.
-- Offer priority seating where applicable and be respectful to women, children, elderly passengers, and people with disabilities.
-- Avoid littering and do not damage station/rail infrastructure.
-- Do not place posters or unauthorized materials on metro property; DMTCL has publicly warned against such acts.
+- Offer priority seating to elderly passengers, pregnant women, children, and people with disabilities.
+- Do not litter, damage station property, or post unauthorized materials.
+- Tap in and tap out correctly. Failing to tap out costs a ৳200 fine charged the next day.
+- You have 40 minutes inside the paid area between Uttara North and Agargaon (travel included); overstaying costs double the maximum fare for that section.
 
 ## Reporting issues
 
-For service disruptions, lost items, or safety concerns, use official DMTCL contact channels and station staff. For emergencies, contact national emergency services.
-`,
+Use official DMTCL contact channels or speak to station staff about lost items, unreadable cards, or service disruptions. For lost cards, the Excess Fare Office (EFO) handles blocked MRT Passes.`,
   },
   {
     slug: "mrt-network-expansion-lines",
     title: "Dhaka MRT Expansion: Lines 1, 2, 4 and 5 at a Glance",
     titleBn: "ঢাকা এমআরটি সম্প্রসারণ: লাইন ১, ২, ৪ ও ৫",
     excerpt:
-      "A source-aware snapshot of planned and under-construction MRT lines in Dhaka, with status labels and official-update cautions.",
-    excerptBn: "ঢাকার পরিকল্পিত ও নির্মাণাধীন এমআরটি লাইনসমূহের বর্তমান অবস্থা সংক্ষেপে।",
+      "Routes, terminal stations, and current status for every MRT line in the planned Dhaka network.",
+    excerptBn: "ঢাকার পরিকল্পিত ও নির্মাণাধীন এমআরটি লাইনসমূহের রুট ও বর্তমান অবস্থা।",
     category: "Expansion",
     tags: ["MRT Line 1", "MRT Line 2", "MRT Line 4", "MRT Line 5", "Expansion"],
     language: "en",
     publishedAt: "2026-12-21",
-    updatedAt: "2026-12-21",
-    readingTime: "5 min read",
-    sources: [SOURCES.dmtclAtAGlance, SOURCES.wikipediaDhakaMetro],
-    body: `## Network plan (high level)
+    updatedAt: "2026-12-24",
+    readingTime: "4 min read",
+    sources: [SOURCES.wikipediaDhakaMetro, SOURCES.wikipediaNetworkMap, SOURCES.dmtclAtAGlance],
+    body: `## Network snapshot
 
-DMTCL's network plan includes multiple MRT lines. Public project pages and reporting indicate different statuses across lines.
-
-## Line snapshot
-
-| Line | Status (public reporting) | Notes |
+| Line | Status | Route |
 |---|---|---|
-| MRT Line 6 | Operational (Uttara North–Motijheel) | Kamalapur extension under construction / pending opening update. |
-| MRT Line 1 | Under construction | Airport and Purbachal routes; underground/elevated mix reported. |
-| MRT Line 5 Northern | Under construction | Northern route; timelines may change. |
-| MRT Line 5 Southern | Approved/planned | Subject to implementation schedule updates. |
-| MRT Line 2 | Planned | Final alignment/details subject to official confirmation. |
-| MRT Line 4 | Planned | Kamalapur–Narayanganj corridor reported. |
+| MRT Line 6 | Operational | Uttara North – Motijheel (Kamalapur extension under construction) |
+| MRT Line 1 | Under construction | Shahjalal International Airport – Kamalapur; Notun Bazar – Purbachal Terminal |
+| MRT Line 5 Northern | Under construction | Hemayetpur – Vatara |
+| MRT Line 5 Southern | Approved | Gabtoli – Dasherkandi |
+| MRT Line 2 | Planned | Gabtoli – Narayanganj; Gulistan – Sadarghat branch |
+| MRT Line 4 | Planned | Kamalapur – Madanpur (Narayanganj corridor) |
 
-## Data quality note
+## Interchanges
 
-Project timelines, costs, and contract packages change. This page avoids presenting unverified current budget figures as final. For procurement and progress, consult official DMTCL/project notices.
-`,
+Kamalapur connects Lines 1, 2, 4, and 6; Mirpur 10 connects Lines 5N and 6; Karwan Bazar connects Lines 5S and 6; Motijheel connects Lines 2 and 6; Gabtoli connects Lines 2, 5N, and 5S; Notun Bazar connects Line 1 and Line 5N.
+
+See the [network map](/map) and [line directory](/lines) for full station lists. Project timelines and costs are subject to official updates.`,
   },
   {
     slug: "dhaka-metro-rail-timetable-and-service-notices",
-    title: "Dhaka Metro Rail Timetable: How to Check Official Service Hours",
-    titleBn: "ঢাকা মেট্রোরেল সময়সূচী: অফিসিয়াল সার্ভিস সময় যেভাবে দেখবেন",
+    title: "Dhaka Metro Rail Timetable: First, Last Trains and Intervals",
+    titleBn: "ঢাকা মেট্রোরেল সময়সূচী: প্রথম ও শেষ ট্রেন",
     excerpt:
-      "Service hours can change by day and notice. This guide explains where to check official MRT timetable updates safely.",
-    excerptBn: "মেট্রোরেলের সময়সূচী পরিবর্তন হতে পারে—অফিসিয়াল নোটিশ কোথায় দেখবেন তা জানুন।",
+      "Published MRT Line 6 terminal departure times and interval bands by day type, with an official verification note.",
+    excerptBn: "এমআরটি লাইন ৬-এর প্রথম ও শেষ ট্রেনের সময় এবং দিনভিত্তিক অন্তর।",
     category: "Operations",
     tags: ["Timetable", "Opening hours", "Service notice", "Friday schedule"],
     language: "en",
     publishedAt: "2026-12-21",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-24",
     readingTime: "3 min read",
-    sources: [SOURCES.dmtclHome, SOURCES.dailyStarTag],
-    body: `## Why we don't hardcode a single timetable
+    sources: [SOURCES.metroDhakaSchedule, SOURCES.dmtclServiceHours],
+    body: `## First and last trains
 
-Dhaka Metro Rail operating hours may differ by weekday, Friday/holiday schedules, special events, maintenance, or emergency notices.
+| Day | Uttara North → Motijheel | Motijheel → Uttara North |
+|---|---|---|
+| Sunday – Thursday | 06:30 – 21:50 | 07:15 – 22:30 |
+| Friday | 15:00 – 21:50 | 15:20 – 22:30 |
+| Saturday | 06:30 – 21:50 | 07:15 – 22:30 |
 
-## How to check the latest official timetable
+Train intervals range from **5 to 20 minutes**, shortest during peak periods and longest early and late in the day. See the full [timetable](/timetable) for interval bands.
 
-1. Visit DMTCL's official website (dmtcl.gov.bd) and look for notices/service updates.
-2. Check DMTCL's verified social/media announcements when available.
-3. Confirm station-specific notices before travel during holidays or major events.
+## Checking official notices
 
-## Practical commuter checklist
-
-- Check first/last train timing for your direction.
-- Allow extra time for security screening and queue.
-- If a station is temporarily closed, use the nearest operational station and follow official guidance.
-
-**Unconfirmed / Pending official update:** This page intentionally does not publish a fixed timetable without a current official notice snapshot.
-`,
+Timetables can change for holidays, maintenance, or special events. Confirm the latest notices on DMTCL's website and at the station before travelling. DMTCL publishes terminal departure times and interval bands, not station-by-station clock times.`,
   },
 ];
 

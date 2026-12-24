@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { SourceList } from "@/components/SourceList";
 import { getGuideBySlug, GUIDES } from "@/data/guides";
 import { formatDate } from "@/lib/format";
 import { extractToc, renderMarkdown } from "@/lib/markdown";
 import { buildMetadata } from "@/lib/seo";
 import { articleSchema, breadcrumbSchema, graphSchema, organizationSchema, webPageSchema, websiteSchema, faqSchema } from "@/lib/schema";
+import { SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -38,13 +40,13 @@ export default async function GuidePage({ params }: Props) {
   if (!guide) notFound();
   const html = await renderMarkdown(guide.body);
   const toc = extractToc(guide.body);
-  const url = `https://metrorail-blog.vercel.app/guides/${slug}`;
+  const url = `${SITE_URL}/guides/${slug}`;
   const related = GUIDES.filter((g) => g.slug !== slug && g.tags.some((t) => guide.tags.includes(t))).slice(0, 3);
   const faqs = slug === "mrt-rapid-pass-and-ticket-basics"
     ? [
-        { question: "Can I use a single journey ticket on Dhaka Metro Rail?", answer: "Single journey tickets are reported in public coverage; availability and rules should be confirmed with a current DMTCL notice before travel." },
-        { question: "How do I recharge an MRT/Rapid Pass?", answer: "Use official DMTCL channels and station facilities. Exact recharge methods and locations should be confirmed on DMTCL's current notices." },
-        { question: "Are fare discounts available for students or seniors?", answer: "Discount eligibility is reported in public sources, but amounts and document requirements are Unconfirmed / Pending official update. Verify with DMTCL." },
+        { question: "What is to be done in case the ticket is lost?", answer: "For a lost MRT Pass, apply for a replacement on the prescribed form at the ticket office (৳400). For a registered Rapid Pass, call the 24-hour helpline 02226603745 and collect the replacement within 15 days of the voucher (৳400). Unused balances transfer to the new card. A Single Journey Ticket is single-use and kept by the exit gate, so it cannot be replaced." },
+        { question: "How do I recharge an MRT or Rapid Pass?", answer: "Top up at ticket vending machines (TVMs), the ticket office (TOM), or the Excess Fare Office (EFO). Registered cards can also be topped up online (৳100–৳5,000) and the value written to the card at an Add Value Machine." },
+        { question: "Are fare discounts available for students or seniors?", answer: "Passengers aged 65+ and people with disabilities pay 25% less on tickets bought at the ticket office. Children under three feet with a guardian and war-wounded freedom fighters travel free. There is no student fare; MRT Pass and Rapid Pass holders receive 10% off every journey." },
       ]
     : [];
 
@@ -53,7 +55,7 @@ export default async function GuidePage({ params }: Props) {
       <JsonLd data={graphSchema([
         websiteSchema(), organizationSchema(),
         webPageSchema({ name: guide.title, description: guide.excerpt, url, type: "WebPage", datePublished: guide.publishedAt, dateModified: guide.updatedAt, inLanguage: guide.language }),
-        breadcrumbSchema([{ name: "Home", item: "https://metrorail-blog.vercel.app" }, { name: "Guides", item: "https://metrorail-blog.vercel.app/guides" }, { name: guide.title, item: url }]),
+        breadcrumbSchema([{ name: "Home", item: SITE_URL }, { name: "Guides", item: `${SITE_URL}/guides` }, { name: guide.title, item: url }]),
         articleSchema(guide, url),
         ...(faqs.length ? [faqSchema(faqs, url)] : []),
       ])} />
@@ -67,17 +69,9 @@ export default async function GuidePage({ params }: Props) {
 
           <div className="prose prose-slate mt-8 max-w-none dark:prose-invert prose-headings:scroll-mt-24 prose-a:text-emerald-700 prose-table:w-full prose-table:text-sm" dangerouslySetInnerHTML={{ __html: html }} />
 
-          <section className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Sources & verification</h2>
-            <ul className="mt-3 space-y-3 text-sm">
-              {guide.sources.map((s) => (
-                <li key={s.sourceUrl}>
-                  <a href={s.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline dark:text-emerald-400">{s.sourceName} ↗</a>
-                  <span className="block text-xs text-slate-500">Fetched {formatDate(s.fetchedAt)}{s.note ? ` · ${s.note}` : ""}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <div className="mt-10">
+            <SourceList sources={guide.sources} />
+          </div>
 
           {related.length > 0 && (
             <section className="mt-10">

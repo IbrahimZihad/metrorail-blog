@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 export const alt = `${SITE_NAME} - Dhaka Metro Rail guides and live news`;
 export const size = { width: 1200, height: 630 };
@@ -29,7 +29,7 @@ export default function Image() {
           <div style={{ display: "flex", fontSize: 74, fontWeight: 800, lineHeight: 1.05 }}>{SITE_NAME}</div>
           <div style={{ display: "flex", fontSize: 32, marginTop: 22, opacity: 0.9 }}>{SITE_TAGLINE}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 24, opacity: 0.8 }}>metrorail-blog.vercel.app · Line 6 · Stations · Fares · Live News</div>
+        <div style={{ display: "flex", fontSize: 24, opacity: 0.8 }}>{new URL(SITE_URL).host} · Line 6 · Stations · Fares · Passes · Live News</div>
       </div>
     ),
     size,

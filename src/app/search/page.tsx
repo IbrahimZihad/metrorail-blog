@@ -8,7 +8,7 @@ import { formatDate } from "@/lib/format";
 import { fetchLiveNews } from "@/lib/news";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, graphSchema, organizationSchema, webPageSchema, websiteSchema } from "@/lib/schema";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 // Search results depend on request-time search params.
 export const instant = false;
@@ -27,7 +27,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     title: `Search Metro Rail${suffix}`,
     description: `Search Dhaka Metro Rail guides, MRT lines, stations, and live metro news${q ? ` matching ${q}` : ""}.`,
     path: "/search",
-    keywords: q ? [q, "Metro Rail Bangladesh search"] : [],
+    keywords: q ? [q, "Dhaka Metro Blog search"] : [],
     noIndex: true,
   });
 }
@@ -47,10 +47,10 @@ export default async function SearchPage({ searchParams }: Props) {
     <div className="mx-auto max-w-5xl px-4 py-10">
       <JsonLd data={graphSchema([
         websiteSchema(), organizationSchema(),
-        webPageSchema({ name: "Search Metro Rail Bangladesh", description: "Search guides, lines, stations, and news.", url }),
+        webPageSchema({ name: `Search ${SITE_NAME}`, description: "Search guides, lines, stations, fares, passes, and news.", url }),
         breadcrumbSchema([{ name: "Home", item: SITE_URL }, { name: "Search", item: url }]),
       ])} />
-      <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Search Metro Rail Bangladesh</h1>
+      <h1 className="text-3xl font-black tracking-tight text-foreground">Search {SITE_NAME}</h1>
       <form action="/search" method="get" className="mt-6 flex flex-col gap-3 sm:flex-row">
         <input name="q" defaultValue={q} placeholder={'Try "MRT Pass", "Motijheel", or "Line 6"'} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-900" />
         <button type="submit" className="rounded-xl bg-emerald-700 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-800">Search</button>

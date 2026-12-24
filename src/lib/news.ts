@@ -35,7 +35,7 @@ const FEEDS: { url: string; language: "en" | "bn"; query: string }[] = [
 
 const parser = new Parser({
   timeout: 10000,
-  headers: { "User-Agent": "MetroRailBangladeshBot/1.0 (+https://metrorail-blog.vercel.app)" },
+  headers: { "User-Agent": "DhakaMetroBlogBot/1.0 (+https://metrorail-blog.vercel.app)" },
 });
 
 function stripHtml(input = ""): string {
@@ -108,7 +108,7 @@ async function fetchNewsApiFallback(fetchedAt: string): Promise<NewsItem[]> {
     apiKey: key,
   });
   try {
-    const res = await fetch(`${endpoint}?${params.toString()}`, { headers: { "User-Agent": "MetroRailBangladeshBot/1.0" }, cache: "no-store" });
+    const res = await fetch(`${endpoint}?${params.toString()}`, { headers: { "User-Agent": "DhakaMetroBlogBot/1.0" }, cache: "no-store" });
     if (!res.ok) return [];
     const data = (await res.json()) as { articles?: NewsApiArticle[] };
     return (data.articles ?? []).flatMap((a): NewsItem[] => {

@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 export function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -29,7 +29,7 @@ export function GET(request: Request) {
           <div style={{ display: "flex", fontSize: title.length > 64 ? 52 : 66, fontWeight: 800, lineHeight: 1.08 }}>{title}</div>
           <div style={{ display: "flex", fontSize: 30, marginTop: 22, opacity: 0.9 }}>{subtitle}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 23, opacity: 0.8 }}>MRT Line 6 · Stations · Fares & Passes · Live Metro News</div>
+        <div style={{ display: "flex", fontSize: 23, opacity: 0.8 }}>{new URL(SITE_URL).host} · Line 6 · Fares · Passes · Live News</div>
       </div>
     ),
     { width: 1200, height: 630 },

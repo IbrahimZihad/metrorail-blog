@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { SITE_LOCALE_BN, SITE_LOCALE_EN, SITE_NAME, SITE_URL } from "./site";
 
 export const BASE_KEYWORDS_EN = [
-  "Metro Rail Bangladesh",
+  "Dhaka Metro Blog",
   "Dhaka Metro Rail",
+  "Metro Rail Bangladesh",
   "DMTCL",
   "Dhaka Mass Transit Company Limited",
   "Bangladesh Metro",
@@ -13,10 +14,10 @@ export const BASE_KEYWORDS_EN = [
   "Bangladesh public transport",
   "Dhaka commuter train",
   "DMTCL official news",
-  "Metro Rail Dhaka blog",
-  "Metro Rail Bangladesh updates",
+  "Dhaka Metro Rail blog",
+  "Dhaka Metro Blog updates",
   "Dhaka Metro Rail live news",
-  "JICA Metro Rail Bangladesh",
+  "JICA Dhaka Metro",
   "MRT Line 6",
   "MRT Line 1",
   "MRT Line 2",
@@ -42,6 +43,11 @@ export const BASE_KEYWORDS_EN = [
   "Dhaka Metro Rail rules and fines",
   "Dhaka Metro Rail women coach",
   "Dhaka Metro Rail expansion news",
+  "Dhaka Metro Rail fare calculator",
+  "Dhaka Metro Rail ticket lost",
+  "MRT Pass lost replacement",
+  "Dhaka MRT network map",
+  "Dhaka Metro Rail Friday timetable",
 ];
 
 export const BASE_KEYWORDS_BN = [
@@ -65,6 +71,9 @@ export const BASE_KEYWORDS_BN = [
   "মেট্রোরেল সর্বশেষ আপডেট",
   "মেট্রোরেল বন্ধের দিন",
   "মেট্রোরেল নিয়মাবলী",
+  "মেট্রোরেল টিকিট হারালে",
+  "এমআরটি পাস হারানো",
+  "ঢাকা মেট্রোরেল নেটওয়ার্ক ম্যাপ",
 ];
 
 export const ALL_BASE_KEYWORDS = [...BASE_KEYWORDS_EN, ...BASE_KEYWORDS_BN];
@@ -116,7 +125,7 @@ export function buildMetadata({
 
   return {
     title: { absolute: title },
-    description,
+    description: metaDescription(description),
     keywords: Array.from(new Set([...ALL_BASE_KEYWORDS, ...keywords])),
     alternates: {
       canonical: url,
@@ -187,6 +196,16 @@ export function pageTitle(title: string): string {
 
 export function metaDescription(text: string): string {
   const clean = text.replace(/\s+/g, " ").trim();
-  if (clean.length <= 160) return clean;
-  return `${clean.slice(0, 157).trimEnd()}...`;
+  if (clean.length > 160) {
+    const cut = clean.slice(0, 157);
+    const lastSpace = cut.lastIndexOf(" ");
+    return `${(lastSpace > 130 ? cut.slice(0, lastSpace) : cut).trimEnd()}...`;
+  }
+  if (clean.length >= 140) return clean;
+  const pad = `${SITE_NAME} — source-backed Dhaka Metro Rail fares, passes, timetables, routes, and live news.`;
+  const combined = `${clean} ${pad}`.trim();
+  if (combined.length <= 160) return combined;
+  const cut = combined.slice(0, 157);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 140 ? cut.slice(0, lastSpace) : cut).trimEnd()}...`;
 }

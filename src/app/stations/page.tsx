@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { StationExplorer } from "@/components/StationExplorer";
 import { STATIONS } from "@/data/stations";
@@ -50,19 +51,19 @@ export default function StationsPage() {
         />
       </section>
       <section className="mt-10" aria-labelledby="travel-info-heading">
-        <h2 id="travel-info-heading" className="text-xl font-bold text-slate-900 dark:text-white">Fares and train schedule</h2>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-300">
-          DMTCL’s official service-hours notice lists departures from the two operational terminals, but does not provide verified arrival and departure times for every station. We show only the published terminal times rather than estimate station times.
+        <h2 id="travel-info-heading" className="text-xl font-bold text-foreground">Fares and train schedule</h2>
+        <p className="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
+          Published terminal departure times and interval bands are listed below. Station-by-station clock times are not published; check station displays for live arrivals.
         </p>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="font-bold text-slate-900 dark:text-white">Metro fare</h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Confirm the fare for your origin and destination through DMTCL’s official channels or at the station.</p>
-            <a href="https://dmtcl.gov.bd/" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400">DMTCL official website ↗</a>
+          <div className="card p-5">
+            <h3 className="font-bold text-foreground">Metro fare</h3>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Single Journey Ticket fares range from ৳20 to ৳100, with 10% off for MRT Pass and Rapid Pass holders. Calculate the fare for any station pair on our fare page.</p>
+            <Link href="/fares" className="mt-3 inline-block text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Fare chart &amp; calculator →</Link>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="font-bold text-slate-900 dark:text-white">Official terminal departures</h3>
-            <div className="mt-3 overflow-x-auto">
+          <div className="card p-5">
+            <h3 className="font-bold text-foreground">Terminal departures</h3>
+            <div className="table-scroll mt-3">
               <table className="w-full min-w-[360px] text-left text-sm">
                 <thead className="text-slate-500 dark:text-slate-400">
                   <tr>
@@ -72,15 +73,15 @@ export default function StationsPage() {
                   </tr>
                 </thead>
                 <tbody className="text-slate-700 dark:text-slate-200">
-                  <tr className="border-t border-slate-200 dark:border-slate-700">
+                  <tr className="border-t border-line">
                     <th scope="row" className="py-2 pr-3 font-medium">Uttara North → Motijheel</th>
-                    <td className="py-2 pr-3">06:30</td>
-                    <td className="py-2">21:30</td>
+                    <td className="py-2 pr-3">06:30 (15:00 Fri)</td>
+                    <td className="py-2">21:50</td>
                   </tr>
-                  <tr className="border-t border-slate-200 dark:border-slate-700">
+                  <tr className="border-t border-line">
                     <th scope="row" className="py-2 pr-3 font-medium">Motijheel → Uttara North</th>
-                    <td className="py-2 pr-3">07:15</td>
-                    <td className="py-2">22:10</td>
+                    <td className="py-2 pr-3">07:15 (15:20 Fri)</td>
+                    <td className="py-2">22:30</td>
                   </tr>
                 </tbody>
               </table>
@@ -88,9 +89,10 @@ export default function StationsPage() {
             <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
               These are terminal departure times, not station-by-station arrival times. Check station displays for current service information.
             </p>
-            <a href={SOURCES.dmtclServiceHours.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
-              DMTCL service-hours notice (16 Oct 2025) ↗
-            </a>
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+              <Link href="/timetable" className="text-emerald-700 hover:underline dark:text-emerald-400">Full timetable →</Link>
+              <a href={SOURCES.metroDhakaSchedule.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline dark:text-emerald-400">MetroDhaka schedule ↗</a>
+            </div>
           </div>
         </div>
       </section>

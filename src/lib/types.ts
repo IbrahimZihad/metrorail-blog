@@ -4,6 +4,8 @@ export type SourceRef = {
   publishedAt?: string;
   fetchedAt: string;
   note?: string;
+  logo?: string;
+  domain?: string;
 };
 
 export type LineStatus = "Operational" | "Under construction" | "Planned" | "Approved";
@@ -28,6 +30,8 @@ export type MrtLine = {
   lengthKm?: number;
   stationsCount?: number;
   route?: string;
+  routeStations?: string[];
+  interchanges?: string[];
   description: string;
   descriptionBn?: string;
   stations: string[]; // station ids

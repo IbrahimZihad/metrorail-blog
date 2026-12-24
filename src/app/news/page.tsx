@@ -32,8 +32,8 @@ export default async function NewsPage() {
         webPageSchema({ name: "Live Metro News", description: "Source-linked Dhaka Metro Rail headlines.", url, type: "CollectionPage" }),
         breadcrumbSchema([{ name: "Home", item: SITE_URL }, { name: "Live News", item: url }]),
       ])} />
-      <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Live Metro News</h1>
-      <p className="mt-2 max-w-3xl text-slate-600 dark:text-slate-300">Headlines are collected from Google News RSS (EN/BN) with an optional News API fallback. Each item links to the original publisher; full articles are not reproduced here.</p>
+      <h1 className="text-3xl font-black tracking-tight text-foreground">Live Metro News</h1>
+      <p className="mt-2 max-w-3xl text-slate-600 dark:text-slate-400">Headlines are collected from Google News RSS (English and Bangla) with an optional News API fallback. Each item shows the publisher logo and links to the original article; full articles are not reproduced here. Use the controls and pagination below to browse.</p>
 
       {items.length > 0 && <div className="mt-6"><NewsTicker items={items.slice(0, 8)} fetchedAt={fetchedAt} /></div>}
       {error && <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">Feed notice: {error}</p>}
