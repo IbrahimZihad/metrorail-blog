@@ -50,7 +50,18 @@ export default async function Home() {
         breadcrumbSchema([{ name: "Home", item: url }]),
       ])} />
 
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-700 px-6 py-12 text-white sm:px-10 sm:py-16">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-emerald-950 px-6 py-14 text-white sm:px-10 sm:py-20">
+        <Image
+          src="/images/dhaka-metro-train.jpg"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 1152px) 100vw, 1152px"
+          className="-z-20 object-cover object-center"
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-emerald-950/95 via-emerald-950/80 to-emerald-900/40" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-emerald-950/50 via-transparent to-emerald-950/30" aria-hidden="true" />
         <div className="relative z-10 max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-200">{SITE_NAME} · Dhaka Metro Rail · DMTCL</p>
           <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl">Ride smarter with source-backed Dhaka Metro Rail information.</h1>
@@ -64,8 +75,9 @@ export default async function Home() {
             <Link href="/guides" className="rounded-xl border border-white/50 px-5 py-3 hover:bg-white/10">Guides</Link>
           </div>
         </div>
-        <div className="absolute -right-16 -top-16 size-72 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
-        <div className="absolute -bottom-24 right-24 size-64 rounded-full bg-emerald-300/20 blur-2xl" aria-hidden="true" />
+        <p className="absolute bottom-3 right-4 z-10 text-[10px] text-white/70">
+          Photo: Dead.rabbit, <a href="https://commons.wikimedia.org/wiki/File:Dhaka_Metro_Rail_near_Uttor_Uttara.jpg" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Wikimedia Commons</a> (CC BY-SA 4.0)
+        </p>
       </section>
 
       <div className="mt-8"><NewsTicker items={items} fetchedAt={fetchedAt} /></div>
